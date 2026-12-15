@@ -5,13 +5,13 @@
  * @author Melo (melo@meloprofessional.com)
  * @date 2026/12/15
  * @releasedate 2026/06/06
- * @version 1.9.2.0
+ * @version 1.9.2.100
  ***********************************************************************/
 ;TODO
 
 AppName := "Little Stuff"
 ;@Ahk2Exe-Let U_AppName = %A_PriorLine%
-AppVersion := "1.9.2.0"
+AppVersion := "1.9.2.100"
 ;@Ahk2Exe-Let U_Version = %A_PriorLine%
 AppDescription := "A bundle of little snippets, because Power Toys sucks."
 ;@endregion

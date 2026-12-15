@@ -35,6 +35,7 @@ TaskViewTryTrigger() {
             return false
         KeyWait "MButton"
         Send "{Blind}{LWin down}{Tab}{LWin up}"
+		SoundPlayWin(A_ScriptDir "\assets\audios\whoosh.wav")
         return true
     }
 
@@ -59,5 +60,7 @@ IsTaskViewExcluded() {
 #HotIf
 
 #HotIf Snippets.TaskView && !WinActive("ahk_class XamlExplorerHostIslandWindow")
-~#Tab::SoundPlayWin(A_ScriptDir "\assets\audios\whoosh.wav")
+~#Tab::{
+	SoundPlayWin(A_ScriptDir "\assets\audios\whoosh.wav")
+	}
 #HotIf

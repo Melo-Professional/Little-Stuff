@@ -59,6 +59,7 @@ MButton::
     ; If user double-clicked middle button without dragging/snapping, open Task View
     if (isDoubleClick && ActiveMode == 0 && !HasMoved) {
         Send "{Blind}{LWin down}{Tab}{LWin up}"
+		SoundPlayWin(A_ScriptDir "\assets\audios\whoosh.wav")
         return
     }
 
