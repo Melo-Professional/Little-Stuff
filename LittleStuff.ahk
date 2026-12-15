@@ -3,14 +3,15 @@
 /************************************************************************
  * @description A bundle of little snippets, because Power Toys sucks.
  * @author Melo (melo@meloprofessional.com)
- * @date 2026/11/15
+ * @date 2026/12/15
  * @releasedate 2026/06/06
- * @version 1.9.1.101
+ * @version 1.9.2.0
  ***********************************************************************/
+;TODO
 
 AppName := "Little Stuff"
 ;@Ahk2Exe-Let U_AppName = %A_PriorLine%
-AppVersion := "1.9.1.101"
+AppVersion := "1.9.2.0"
 ;@Ahk2Exe-Let U_Version = %A_PriorLine%
 AppDescription := "A bundle of little snippets, because Power Toys sucks."
 ;@endregion
@@ -64,6 +65,7 @@ A_HotkeyInterval := 1000
 #Include <DesktopIcons>
 #Include <_SelectFileOrFolder>
 #Include <IntegrityCheck>
+#Include <TaskView>
 #Include *i <Help>
 
 ;@endregion
@@ -322,6 +324,7 @@ LoupeHandler(direction) {
 
 ;@region Win D
 /*  WINDOWS + D = CURRENT MONITOR ONLY */
+#HotIf Snippets.WinD
 $#d:: {
     static HiddenWindows := Map()
     drama := 30
@@ -429,10 +432,12 @@ $#d:: {
         try {
             if WinExist("ahk_class WorkerW") {
                 WinActivate("ahk_class WorkerW")
-                ControlFocus("SysListView321", "ahk_class WorkerW")
+				try ControlFocus("SysListView321", "ahk_class WorkerW")
+				try ControlFocus("SHELLDLL_DefView1", "ahk_class WorkerW")
             } else if WinExist("ahk_class Progman") {
                 WinActivate("ahk_class Progman")
-                ControlFocus("SysListView321", "ahk_class Progman")
+				try ControlFocus("SysListView321", "ahk_class Progman")
+				try ControlFocus("SHELLDLL_DefView1", "ahk_class Progman")
             }
         }
     } 
@@ -451,6 +456,7 @@ $#d:: {
         HiddenWindows[targetMonitor] := []
     }
 }
+#HotIf
 ;@endregion
 
 
@@ -542,7 +548,7 @@ RunCTW(Direction) {
 
 ;@region VSCode Compare
 /* VS Codium - compare - ctrl + alt + c */
-#HotIf WinActive("ahk_exe VSCodium.exe")
+#HotIf Snippets.VSCodiumCompare && WinActive("ahk_exe VSCodium.exe")
 
 ^!c:: {
     Send("^+p")

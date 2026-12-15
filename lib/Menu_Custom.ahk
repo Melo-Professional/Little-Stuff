@@ -106,6 +106,21 @@ Menu_Custom() {
 
 
 
+    Item := "Task View  `tDouble MButton"
+    Snippets_Menu.Insert(, Item, TaskViewHandler)
+    if (Snippets.TaskView){
+    Snippets_Menu.Check(Item)
+    }
+
+    TaskViewHandler(ItemName, ItemPos, MyMenu){
+        global Snippets
+        Snippets.TaskView := !Snippets.TaskView
+        Snippets.TaskView? Snippets_Menu.Check(ItemName) : Snippets_Menu.Uncheck(ItemName)
+        SaveINI()
+    }
+
+
+
     Item := "AlwaysOnTop `tWin+Alt+Wheel"
     Snippets_Menu.Insert(, Item, AOTHandler)
     if (Snippets.AlwaysOnTop){
@@ -159,6 +174,34 @@ Menu_Custom() {
         global Snippets
         Snippets.WrongCaps := !Snippets.WrongCaps
         Snippets.WrongCaps? Snippets_Menu.Check(ItemName) : Snippets_Menu.Uncheck(ItemName)
+        SaveINI()
+    }
+
+
+    Item := "VSCodium Compare `tCtrl + Alt + C"
+    Snippets_Menu.Insert(, Item, VSCodiumCompareHandler)
+    if (Snippets.VSCodiumCompare){
+    Snippets_Menu.Check(Item)
+    }
+
+    VSCodiumCompareHandler(ItemName, ItemPos, MyMenu){
+        global Snippets
+        Snippets.VSCodiumCompare := !Snippets.VSCodiumCompare
+        Snippets.VSCodiumCompare? Snippets_Menu.Check(ItemName) : Snippets_Menu.Uncheck(ItemName)
+        SaveINI()
+    }
+
+
+    Item := "Win + D `tWin + D"
+    Snippets_Menu.Insert(, Item, WinDHandler)
+    if (Snippets.WinD){
+    Snippets_Menu.Check(Item)
+    }
+
+    WinDHandler(ItemName, ItemPos, MyMenu){
+        global Snippets
+        Snippets.WinD := !Snippets.WinD
+        Snippets.WinD? Snippets_Menu.Check(ItemName) : Snippets_Menu.Uncheck(ItemName)
         SaveINI()
     }
 

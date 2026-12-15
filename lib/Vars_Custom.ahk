@@ -20,7 +20,10 @@ Snippets := {
     MouseCrossHair:			false,
     CicleTabsWheel:			false,
     DesktopIcons:			true,
-	WrongCaps:				true
+    WrongCaps:				true,
+	TaskView:				true,
+	WinD:					true,
+	VSCodiumCompare:		false
 }
 
 ;ResetSettings       := Settings.Clone()
@@ -48,7 +51,8 @@ SaveToINI := []
 SaveToINI.Push("Settings.DesiredTheme", "Snippets.SnapWindow", 
                 "Snippets.InternetMonitor", "Snippets.AlwaysOnTop", "Snippets.TheLoupe",
                 "Snippets.KDE_Drag", "Snippets.MouseCrossHair", "Snippets.CicleTabsWheel",
-				"Snippets.DesktopIcons", "Snippets.WrongCaps"
+				"Snippets.DesktopIcons", "Snippets.WrongCaps", "Snippets.TaskView",
+				"Snippets.WinD", "Snippets.VSCodiumCompare"
 				)
 
 if App.HasOwnProp("GitHubRepo")

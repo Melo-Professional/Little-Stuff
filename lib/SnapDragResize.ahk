@@ -15,42 +15,56 @@ if !IsSet(Snippets){
 }
 
 #HotIf (Snippets.SnapWindow || Snippets.KDE_Drag) && !WinActive("ahk_exe acad.exe")
-
-; 1. INTERCEPT AND BLOCK NATIVE MBUTTON CLICK DOWN
 MButton::
 {
     global KDE_id, KDE_X1, KDE_Y1, KDE_WinX1, KDE_WinY1, KDE_WinWidth, KDE_WinHeight, KDE_WinMax
-    global ActiveMode, HasMoved, KDE_WaitingForFirstMove
-    
-    SetWinDelay -1 ; Changed to -1 for maximum performance
+    global ActiveMode, HasMoved, KDE_WaitingForFirstMove, Snippets
+
+    SetWinDelay -1
     CoordMode "Mouse"
-    
-    ActiveMode := 0 
+
+    ActiveMode := 0
     HasMoved := false
     KDE_WaitingForFirstMove := true
-    
-    ; Capture the window context directly under the mouse cursor right now
+
     MouseGetPos &KDE_X1, &KDE_Y1, &KDE_id
     KDE_WinMax := WinGetMinMax("ahk_id " KDE_id)
     WinGetPos &KDE_WinX1, &KDE_WinY1, &KDE_WinWidth, &KDE_WinHeight, "ahk_id " KDE_id
 
-    ; Keep thread alive while MButton is physically compressed
+    ; Detect double middle-click early when not in an excluded app
+    isDoubleClick := false
+    if (Snippets.TaskView && !IsTaskViewExcluded()) {
+        currentTime := A_TickCount
+        global TaskViewLastMiddleClickTime, TaskViewDoubleClickWindow
+        if (currentTime - TaskViewLastMiddleClickTime <= TaskViewDoubleClickWindow) {
+            TaskViewLastMiddleClickTime := 0
+            isDoubleClick := true
+        } else {
+            TaskViewLastMiddleClickTime := currentTime
+        }
+    }
+
     while GetKeyState("MButton", "P")
     {
-        ; Only run movement loops if KDE Drag feature is explicitly enabled
         if (Snippets.KDE_Drag) {
             if (ActiveMode == 1 || ActiveMode == 3)
                 ProcessDragLogic()
             else if (ActiveMode == 2 || ActiveMode == 4)
                 ProcessResizeLogic()
         }
-            
-        Sleep -1 ; Changed to -1 to uncap the loop for high Hz monitors
+
+        Sleep -1
     }
-    
-    ; Handle the release mechanics when MButton is let go
+
+    ; If user double-clicked middle button without dragging/snapping, open Task View
+    if (isDoubleClick && ActiveMode == 0 && !HasMoved) {
+        Send "{Blind}{LWin down}{Tab}{LWin up}"
+        return
+    }
+
     HandleMButtonRelease()
 }
+#HotIf
 
 ; 2. BLOCK NATIVE LEFT CLICK AND INITIATE DRAG MODE / SNAP LEFT MODE
 #HotIf (Snippets.SnapWindow || Snippets.KDE_Drag) && GetKeyState("MButton", "P")
