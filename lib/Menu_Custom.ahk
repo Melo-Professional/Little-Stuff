@@ -178,6 +178,20 @@ Menu_Custom() {
     }
 
 
+    Item := "Win + D `tWin + D"
+    Snippets_Menu.Insert(, Item, WinDHandler)
+    if (Snippets.WinD){
+    Snippets_Menu.Check(Item)
+    }
+
+    WinDHandler(ItemName, ItemPos, MyMenu){
+        global Snippets
+        Snippets.WinD := !Snippets.WinD
+        Snippets.WinD? Snippets_Menu.Check(ItemName) : Snippets_Menu.Uncheck(ItemName)
+        SaveINI()
+    }
+
+
     Item := "VSCodium Compare `tCtrl + Alt + C"
     Snippets_Menu.Insert(, Item, VSCodiumCompareHandler)
     if (Snippets.VSCodiumCompare){
@@ -192,19 +206,18 @@ Menu_Custom() {
     }
 
 
-    Item := "Win + D `tWin + D"
-    Snippets_Menu.Insert(, Item, WinDHandler)
-    if (Snippets.WinD){
+    Item := "Symbol Popup `tHold Shift + Num"
+    Snippets_Menu.Insert(, Item, SymbolPopupHandler)
+    if (Snippets.SymbolPopup){
     Snippets_Menu.Check(Item)
     }
 
-    WinDHandler(ItemName, ItemPos, MyMenu){
+    SymbolPopupHandler(ItemName, ItemPos, MyMenu){
         global Snippets
-        Snippets.WinD := !Snippets.WinD
-        Snippets.WinD? Snippets_Menu.Check(ItemName) : Snippets_Menu.Uncheck(ItemName)
+        Snippets.SymbolPopup := !Snippets.SymbolPopup
+        Snippets.SymbolPopup? Snippets_Menu.Check(ItemName) : Snippets_Menu.Uncheck(ItemName)
         SaveINI()
     }
-
 
     Links_Menu := Menu()
     A_TrayMenu.Links_Menu := Links_Menu

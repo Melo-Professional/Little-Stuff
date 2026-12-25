@@ -23,7 +23,8 @@ Snippets := {
     WrongCaps:				true,
 	TaskView:				true,
 	WinD:					true,
-	VSCodiumCompare:		false
+	VSCodiumCompare:		false,
+	SymbolPopup:			true
 }
 
 ;ResetSettings       := Settings.Clone()
@@ -52,7 +53,7 @@ SaveToINI.Push("Settings.DesiredTheme", "Snippets.SnapWindow",
                 "Snippets.InternetMonitor", "Snippets.AlwaysOnTop", "Snippets.TheLoupe",
                 "Snippets.KDE_Drag", "Snippets.MouseCrossHair", "Snippets.CicleTabsWheel",
 				"Snippets.DesktopIcons", "Snippets.WrongCaps", "Snippets.TaskView",
-				"Snippets.WinD", "Snippets.VSCodiumCompare"
+				"Snippets.WinD", "Snippets.VSCodiumCompare", "Snippets.SymbolPopup"
 				)
 
 if App.HasOwnProp("GitHubRepo")

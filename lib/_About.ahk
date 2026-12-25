@@ -2,7 +2,7 @@
  * @description About GUI
  * @author Melo (melo@meloprofessional.com)
  * @date 2026/12/10
- * @version 1.10.1
+ * @version 1.10.2
  ***********************************************************************/
 
 #Requires AutoHotkey v2.0
@@ -68,7 +68,7 @@ ShowAboutGUI(*) {
     MyGui.Add("Text", "xm y+50 w" . (GuiWidth - (MyGui.MarginX * 2)), App.Description)
 
     ; 4. GitHub Link (Always gets hover effect)
-    if App.HasProp("Github") {
+    if App.HasProp("Github") && !(App.Github = "") {
         MyGui.SetFont("s" Settings.GuiFontSizeBig " c" GitNormalColor " w800")
         MyLink := MyGui.Add("Text", "-Tabstop xm y+20", "Check Github repository...")
         MyLink.OnEvent("Click", (*) => (Run(App.Github), CleanDestroy()))
